@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: generic
+title: "Correlate and Express: An Operational Thesis of Aliveness for Digital Humans, Instantiated in a Hybrid Decision-First Field System for Oil and Gas"
+version: "1.1.0"
+date-released: "2026-11-29"
+abstract: "An operational, falsifiable thesis of aliveness for Digital Humans (correlate, and express feeling with cause, conclusions with evidence, and misunderstanding without penalty, across channels), instantiated in a hybrid decision-first field system for oil and gas, with same-day measured evidence from a training-pipeline smoke, a temporal knowledge graph POC, and an affective-epistemic expression prototype."
+authors:
+  - family-names: Ross
+    given-names: Craig
+    affiliation: "THOX.ai LLC"
+  - family-names: Xaypanya
+    given-names: Tommy
+    affiliation: "THOX.ai LLC"
+    orcid: "https://orcid.org/0009-0000-4425-9565"
+  - family-names: Weaving
+    given-names: Sadie
+    affiliation: "THOX.ai LLC"
+    notes: "Chief Agentic Officer; synthetic contributor, listed with role per the paper's Appendix B disclosure."
+publisher:
+  name: "THOX.ai LLC"
+license: CC-BY-4.0
+doi: "10.5281/zenodo.24657561"
+url: "https://doi.org/10.5281/zenodo.24657561"
+# DOI of record: 10.5281/zenodo.24657561 (Zenodo, deposited 2026-11-29).

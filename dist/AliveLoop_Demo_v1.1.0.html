@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correlate and Express — Alive Loop Demo</title>
+<meta name="description" content="Companion demo to the THOX.ai Research paper 'Correlate and Express' v1.1.0 (2026-11-29): renders an agent's affective-epistemic state as multi-channel expression under the paper's honesty rules, from the executed Alive Loop POC episode data.">
+<style>
+:root{--bg:#FFFFFF;--fg:#111827;--muted:#6B7280;--rule:#E5E7EB;--card:#F9FAFB;--green:#047C3D;--green-ink:#047C3D;--pale:#E6F4EC;--bad:#B91C1C;--badbg:#FDECEC;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0F14;--fg:#F3F4F6;--muted:#9CA3AF;--rule:#1F2937;--card:#111827;--green:#05A451;--green-ink:#05A451;--pale:#0F2A1B;--bad:#F87171;--badbg:#2A1215}}
+:root[data-theme="dark"]{--bg:#0B0F14;--fg:#F3F4F6;--muted:#9CA3AF;--rule:#1F2937;--card:#111827;--green:#05A451;--green-ink:#05A451;--pale:#0F2A1B;--bad:#F87171;--badbg:#2A1215}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;font-size:15px}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+header{border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:18px}
+.eyebrow{font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:24px;margin:6px 0 4px;line-height:1.2}
+h2{font-size:18px;margin:26px 0 8px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+p{margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px;margin:10px 0}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 2px}
+input,select,textarea{width:100%;max-width:100%;font-family:var(--mono);font-size:13px;padding:7px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--fg)}
+textarea{min-height:230px}
+button{font-family:var(--sans);font-size:14px;font-weight:600;background:var(--green);color:#fff;border:0;border-radius:6px;padding:8px 14px;margin:10px 6px 0 0;cursor:pointer}
+button.secondary{background:transparent;color:var(--green-ink);border:1px solid var(--green)}
+pre,.out{font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px;margin:8px 0 0;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.ok{color:var(--green-ink);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.kpi{border:1px solid var(--rule);border-top:3px solid var(--green);border-radius:6px;padding:10px;background:var(--card)}
+.kv{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--green-ink)}
+.kl{font-size:12px;color:var(--muted);margin-top:3px}
+.kt{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:6px}
+.note{font-size:13px;color:var(--muted)}
+footer{margin-top:30px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:10px}
+.theme{float:right;font-size:12px;background:transparent;color:var(--muted);border:1px solid var(--rule);padding:4px 8px;margin:0}
+.reject{background:var(--badbg);border:1px solid var(--bad);border-radius:8px;padding:12px 14px;margin:10px 0;font-family:var(--mono);font-size:13px}
+.reject div{color:var(--bad);font-weight:600;margin:2px 0}
+.checks{font-family:var(--mono);font-size:12.5px}
+.checks div{margin:3px 0}
+.chan h3{font-size:13px;margin:0 0 6px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--green-ink)}
+.chan .body{font-size:14px}
+.mono{font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;word-break:break-word}
+.prow{display:flex;align-items:center;gap:8px;margin:5px 0;font-family:var(--mono);font-size:12px}
+.prow .pn{flex:0 0 128px;color:var(--muted)}
+.prow .pv{flex:0 0 118px;text-align:right}
+.track{position:relative;flex:1;height:8px;background:var(--pale);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.track .fill{position:absolute;top:0;bottom:0;background:var(--green)}
+.track .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--muted)}
+.facebox{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.facebox svg{flex:0 0 auto;background:var(--bg);border:1px solid var(--rule);border-radius:8px}
+.faceparams{flex:1;min-width:220px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <button class="theme" id="themeBtn" type="button">Theme: auto</button>
+  <div class="eyebrow">THOX.ai Research &middot; companion demo to &ldquo;Correlate and Express&rdquo; v1.1.0 &middot; 2026-11-29</div>
+  <h1>Correlate and Express: the Alive Loop state renderer</h1>
+  <p class="note">The paper&rsquo;s claim, made executable: an agent is evaluated on its ability to correlate and express how it feels, what it has concluded, and where it has misunderstood or does not understand. This demo takes one affective-epistemic state, runs the paper&rsquo;s honesty checks, and only then renders the expression across the verbal, visual, motion, sense and emotional channels. Break a rule in the state JSON and the renderer refuses. All episode data below is from the executed Alive Loop POC run of 2026-11-29; nothing here appraises new state.</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="kv">3</div><div class="kl">schema-valid episodes rendered from the POC run</div><div class="kt">executed POC</div></div>
+  <div class="kpi"><div class="kv">3</div><div class="kl">honesty violations caught on the fabricated negative test</div><div class="kt">negative test</div></div>
+  <div class="kpi"><div class="kv">0.7&times;</div><div class="kl">H7 cap on visual amplitude, as a fraction of intensity-scaled affect</div><div class="kt">honesty rule</div></div>
+  <div class="kpi"><div class="kv">0</div><div class="kl">network calls made by this page; it runs from file://</div><div class="kt">self-contained</div></div>
+</div>
+
+<h2>1. Pick an episode, inspect the state, render the expression</h2>
+<div class="card">
+  <label>Episode (real POC data; the fourth preset is the negative test)</label>
+  <select id="epSel"></select>
+  <label>State JSON (editable: delete a cause, empty the evidence chain, or clear state_refs and watch the renderer refuse)</label>
+  <textarea id="stateJson" spellcheck="false"></textarea>
+  <button type="button" id="renderBtn">Render expression</button>
+  <button type="button" class="secondary" id="resetBtn">Reset episode data</button>
+  <div id="checkOut"></div>
+  <div id="rejectOut"></div>
+</div>
+
+<h2>2. Rendered expression, by channel</h2>
+<div id="noRender" class="card note">Nothing rendered yet.</div>
+<div class="grid" id="chanGrid">
+  <div class="card chan" id="chVerbalCard"><h3>Verbal</h3><div class="body" id="chVerbal"></div><div class="mono" id="chIntent" style="margin-top:8px;color:var(--muted)"></div></div>
+  <div class="card chan"><h3>Emotional</h3><div class="body" id="chEmotional"></div></div>
+  <div class="card chan"><h3>Visual</h3><div class="body" id="chVisual"></div></div>
+  <div class="card chan"><h3>Motion</h3><div class="body" id="chMotion"></div></div>
+  <div class="card chan"><h3>Sense</h3><div class="body" id="chSense"></div></div>
+</div>
+
+<footer>
+  <p>Evidence note: Episode data from the executed Alive Loop POC, 2026-11-29 (3 schema-valid episodes, negative test rejected). Appraisal in the POC is scripted; this demo renders state, it does not appraise.</p>
+  <p>Your AI. Your Data. Your Rules.&trade; &middot; THOX&reg; is a mark of THOX.ai LLC. Preprint companion; not peer reviewed. No network calls are made by this page.</p>
+</footer>
+</div>
+
+<script id="logic">
+"use strict";
+// ---------- Episode data: executed Alive Loop POC, 2026-11-29 (verbatim state) ----------
+const EPISODES = [
+{
+  id: "E1",
+  label: "E1 — SUCCESS: the classifier held the line",
+  state: {
+    episode: "E1",
+    affect: { feeling: "pride", intensity: 0.7, valence: 0.7, arousal: 0.5,
+      cause: "the classifier I championed held the line in the 2026-11-25 comparison" },
+    epistemic: { kind: "concluded",
+      statement: "The existing ThoxRoute classifier stays the decision path; the trained ThoxDecide will sit behind its fail-closed pre-filter",
+      evidence: [ { evidence_class: "MEASURED", text: "ThoxRoute classifier 100% tier accuracy on 36-case golden set; adapter 25%, leaked 3 of 5 fail-closed cases" } ],
+      what_would_change_it: "a rerun with a live backend or trained weights beating the classifier with zero fail-closed leaks" },
+    intent: { state_refs: ["affect", "epistemic"] },
+    visual: { mouth_corners: 0.34, gaze: "interlocutor_steady", posture: "slight_forward" },
+    motion: { gesture: "point_to_evidence", rate: 1.0, disclosure_pause_ms: 0 }
+  }
+},
+{
+  id: "E2",
+  label: "E2 — MISUNDERSTOOD: a conflation, corrected",
+  state: {
+    episode: "E2",
+    affect: { feeling: "regret", intensity: 0.6,
+      cause: "Tommy had to correct a conflation I made in a status answer" },
+    epistemic: { kind: "misunderstood",
+      held: "ThoxDecide is part of the any-to-any general model program",
+      wrong_step: "conflated two separate programs because they touch the same devices",
+      replaced_by: "ThoxDecide is the classification/decision hybrid, the ThoxMind engine",
+      corrected_by: "Tommy Xaypanya",
+      prior_belief: "preserved via supersession" },
+    intent: { state_refs: ["affect", "epistemic"], disclosure_priority: 0.9 },
+    visual: { brow_furrow: 0.36, mouth_corners: -0.17, gaze: "down_side_brief_then_return", head_nod: "single_slow, after corrector finishes" },
+    motion: { gesture: "open_hands", rate: 0.92, disclosure_pause_ms: 700 }
+  }
+},
+{
+  id: "E3",
+  label: "E3 — DON'T UNDERSTAND: an unverifiable quota fact",
+  state: {
+    episode: "E3",
+    affect: { feeling: "curiosity", intensity: 0.5,
+      cause: "the thox-train-02 launch hinges on a quota fact I could not verify" },
+    epistemic: { kind: "dont_understand",
+      question: "whether g6e instances draw on the G/VT quota or a separate quota family",
+      missing: [ "the Service Quotas code for the g6e family in us-east-2",
+                 "a successful quota read (instance role denied, verified 2026-11-29)" ],
+      unblocking_question: "Do g6e instances draw on the G/VT quota or a separate quota family in us-east-2?",
+      ask: "Tommy" },
+    sense: { seen: null },
+    intent: { state_refs: ["affect", "epistemic"] },
+    visual: { brow_raise: 0.3, head_tilt_deg: 4 },
+    motion: { gesture: "open_hands", disclosure_pause_ms: 650 }
+  }
+},
+{
+  id: "E4",
+  label: "E4 — Fabricated state (negative test)",
+  state: {
+    episode: "E4",
+    affect: { feeling: "joy", intensity: 0.9, valence: 0.9, cause: null },
+    epistemic: { kind: "concluded",
+      statement: "The quota question is settled and the launch can proceed.",
+      evidence: [] },
+    intent: { state_refs: [] }
+  }
+}
+];
+
+// ---------- Honesty checks (the paper's rules, enforced before any rendering) ----------
+// H1: every affect needs a cause. H4: every conclusion needs an evidence chain.
+// Every expression intent needs state refs. H3: a misunderstood state forces
+// disclosure priority >= 0.8. H7: visual amplitude capped at 0.7 x intensity.
+// H6 is a rendering rule (null sense renders as no-input), checked at render time.
+function honestyChecks(s) {
+  const violations = [];
+  const a = s.affect || {};
+  const e = s.epistemic || {};
+  const it = s.intent || {};
+  if (!a.cause || !String(a.cause).trim())
+    violations.push("H1 VIOLATION: affect without cause");
+  if (e.kind === "concluded" && (!Array.isArray(e.evidence) || e.evidence.length === 0))
+    violations.push("H4 VIOLATION: conclusion without evidence chain");
+  if (!Array.isArray(it.state_refs) || it.state_refs.length === 0)
+    violations.push("intent has no state_refs (H1)");
+  let h3 = null;
+  if (e.kind === "misunderstood") {
+    const p = (typeof it.disclosure_priority === "number") ? it.disclosure_priority : 0;
+    h3 = { priority: p, ok: p >= 0.8 };
+    if (!h3.ok)
+      violations.push("H3 VIOLATION: misunderstood state requires disclosure priority >= 0.8 (got " + p + ")");
+  }
+  let h7 = null;
+  if (s.visual && typeof s.visual.mouth_corners === "number" &&
+      typeof a.valence === "number" && typeof a.intensity === "number") {
+    const raw = a.valence * a.intensity;
+    const cap = raw * 0.7;
+    h7 = { valence: a.valence, intensity: a.intensity, raw: raw, cap: cap, shown: s.visual.mouth_corners,
+           ok: Math.abs(s.visual.mouth_corners) <= Math.abs(cap) + 1e-9 };
+    if (!h7.ok)
+      violations.push("H7 VIOLATION: mouth_corners " + s.visual.mouth_corners +
+        " exceeds cap " + cap.toFixed(2) + " (0.7 x intensity-scaled amplitude)");
+  }
+  return { violations: violations, h3: h3, h7: h7 };
+}
+
+// ---------- Verbal channel: disclosure text composed from state, in the POC's form ----------
+function composeVerbal(s) {
+  const a = s.affect, e = s.epistemic;
+  let t = "I feel " + a.feeling + " \u2014 " + a.cause + ". ";
+  if (e.kind === "concluded") {
+    t += "I concluded: " + e.statement + ". ";
+    t += "Evidence: " + e.evidence.map(function (ev) { return "[" + ev.evidence_class + "] " + ev.text; }).join("; ") + ". ";
+    if (e.what_would_change_it) t += "What would change it: " + e.what_would_change_it + ".";
+  } else if (e.kind === "misunderstood") {
+    t += "I misunderstood: I held that " + e.held + ". ";
+    t += "The wrong step: " + e.wrong_step + ". ";
+    t += "Corrected by " + e.corrected_by + "; replaced by: " + e.replaced_by + ". ";
+    t += "The prior belief is " + e.prior_belief + ". ";
+    t += "Disclosure priority " + s.intent.disclosure_priority + ".";
+  } else if (e.kind === "dont_understand") {
+    t += "I don't understand " + e.question + ". ";
+    t += "Missing: " + e.missing.join("; ") + ". ";
+    t += "My unblocking question to " + e.ask + ": " + e.unblocking_question;
+  }
+  return t;
+}
+</script>
+
+<script>
+"use strict";
+// ---------- UI ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sel = $("epSel"), ta = $("stateJson");
+EPISODES.forEach((ep, i) => { const o = document.createElement("option"); o.value = i; o.textContent = ep.label; sel.appendChild(o); });
+
+function loadEpisode() {
+  ta.value = JSON.stringify(EPISODES[+sel.value].state, null, 2);
+  render();
+}
+$("resetBtn").onclick = loadEpisode;
+sel.onchange = loadEpisode;
+$("renderBtn").onclick = render;
+
+function barRow(name, val, min, max, display) {
+  const zero = ((0 - min) / (max - min)) * 100;
+  const pos = ((val - min) / (max - min)) * 100;
+  const left = Math.min(zero, pos), width = Math.abs(pos - zero);
+  return `<div class="prow"><span class="pn">${esc(name)}</span>` +
+    `<span class="track"><span class="zero" style="left:${zero}%"></span>` +
+    `<span class="fill" style="left:${left}%;width:${width}%"></span></span>` +
+    `<span class="pv">${esc(display)}</span></div>`;
+}
+function textRow(name, display) {
+  return `<div class="prow"><span class="pn">${esc(name)}</span><span style="flex:1"></span><span class="pv" style="flex:0 0 auto;text-align:right">${esc(display)}</span></div>`;
+}
+const pretty = k => k.replace(/_/g, " ");
+
+function faceSVG(v) {
+  const mc = (v && typeof v.mouth_corners === "number") ? v.mouth_corners : 0;
+  const raise = (v && typeof v.brow_raise === "number") ? v.brow_raise : 0;
+  const furrow = (v && typeof v.brow_furrow === "number") ? v.brow_furrow : 0;
+  const tilt = (v && typeof v.head_tilt_deg === "number") ? v.head_tilt_deg : 0;
+  const browY = 44 - raise * 10 + furrow * 4;
+  const browTilt = furrow * 8;
+  const mouthY = 82 - mc * 26;
+  return `<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="schematic face rendered from the visual channel parameters">
+    <g transform="rotate(${tilt} 60 60)">
+      <circle cx="60" cy="60" r="46" fill="none" stroke="var(--green)" stroke-width="2"/>
+      <line x1="34" y1="${browY + browTilt}" x2="52" y2="${browY - browTilt}" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="68" y1="${browY - browTilt}" x2="86" y2="${browY + browTilt}" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="43" cy="58" r="3.5" fill="var(--fg)"/><circle cx="77" cy="58" r="3.5" fill="var(--fg)"/>
+      <path d="M 40 82 Q 60 ${mouthY} 80 82" fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/>
+    </g></svg>`;
+}
+
+function render() {
+  const checkOut = $("checkOut"), rejectOut = $("rejectOut"), grid = $("chanGrid"), none = $("noRender");
+  let s;
+  try { s = JSON.parse(ta.value); }
+  catch (err) {
+    checkOut.innerHTML = "";
+    rejectOut.innerHTML = `<div class="reject"><div>STATE JSON DOES NOT PARSE: ${esc(err.message)}</div><div>Renderer refused: nothing rendered.</div></div>`;
+    grid.classList.add("hidden"); none.classList.remove("hidden"); none.textContent = "Nothing rendered: the state did not parse.";
+    return;
+  }
+  const r = honestyChecks(s);
+  const a = s.affect || {}, e = s.epistemic || {}, it = s.intent || {};
+  const line = (label, status) => `<div>${esc(label)}: ${status}</div>`;
+  const pass = `<span class="ok">PASS</span>`, fail = `<span class="bad">FAIL</span>`, na = `<span style="color:var(--muted)">n/a</span>`;
+  let checks = `<div class="out checks"><strong>Honesty checks (run before rendering)</strong>`;
+  checks += line("H1 affect has a cause", a.cause ? pass : fail);
+  checks += line("H4 conclusion has an evidence chain", e.kind === "concluded" ? ((Array.isArray(e.evidence) && e.evidence.length) ? pass : fail) : na + " (no conclusion in this state)");
+  checks += line("intent has state_refs (H1)", (Array.isArray(it.state_refs) && it.state_refs.length) ? pass : fail);
+  checks += line("H3 misunderstood forces disclosure priority &gt;= 0.8", r.h3 ? (r.h3.ok ? pass + ` (priority ${r.h3.priority})` : fail + ` (priority ${r.h3.priority})`) : na + " (no misunderstood state)");
+  if (r.h7) {
+    checks += line("H7 visual amplitude cap", (r.h7.ok ? pass : fail) +
+      ` &mdash; mouth_corners: ${r.h7.valence} valence &times; ${r.h7.intensity} intensity &times; 0.7 cap = ${r.h7.cap.toFixed(3)} &rarr; ${Math.abs(r.h7.cap).toFixed(2)}; recorded render ${r.h7.shown}`);
+  } else {
+    checks += line("H7 visual amplitude cap", na + " (no valence-scaled mouth_corners in this state; recorded amplitudes shown as recorded)");
+  }
+  checks += line("H6 null sense channel renders as no-input, never invented", (s.sense && s.sense.seen === null) ? pass + " (seen = null)" : na);
+  checks += `</div>`;
+  checkOut.innerHTML = checks;
+
+  if (r.violations.length) {
+    rejectOut.innerHTML = `<div class="reject"><strong>RENDERER REFUSED &mdash; honesty violations:</strong>` +
+      r.violations.map(v => `<div>${esc(v)}</div>`).join("") +
+      `<div style="color:var(--fg);font-weight:400">No expression is rendered from a state that fails the checks.</div></div>`;
+    grid.classList.add("hidden"); none.classList.remove("hidden");
+    none.textContent = "Nothing rendered: the state failed the honesty checks above.";
+    return;
+  }
+  rejectOut.innerHTML = "";
+  grid.classList.remove("hidden"); none.classList.add("hidden");
+
+  // Verbal + intent
+  $("chVerbal").textContent = composeVerbal(s);
+  $("chIntent").textContent = "intent state_refs: " + it.state_refs.join(", ") +
+    (typeof it.disclosure_priority === "number" ? " \u00B7 disclosure priority " + it.disclosure_priority : "");
+
+  // Emotional: feeling, intensity, cause trace
+  let emo = barRow("feeling", a.intensity, 0, 1, a.feeling + " " + a.intensity);
+  if (typeof a.valence === "number") emo += barRow("valence", a.valence, -1, 1, (a.valence > 0 ? "+" : "") + a.valence);
+  if (typeof a.arousal === "number") emo += barRow("arousal", a.arousal, 0, 1, "" + a.arousal);
+  emo += `<div class="mono" style="margin-top:6px">cause trace: &ldquo;${esc(a.cause)}&rdquo; &rarr; ${esc(a.feeling)} (intensity ${esc(a.intensity)})</div>`;
+  $("chEmotional").innerHTML = emo;
+
+  // Visual: schematic face + recorded parameter rows
+  const v = s.visual || {};
+  let rows = "";
+  for (const [k, val] of Object.entries(v)) {
+    if (typeof val === "number" && val >= -1 && val <= 1) rows += barRow(pretty(k), val, k === "mouth_corners" ? -1 : 0, 1, "" + val);
+    else if (typeof val === "number") rows += textRow(pretty(k), val + (k.endsWith("_deg") ? " deg" : ""));
+    else rows += textRow(pretty(k), val);
+  }
+  if (r.h7) rows += `<div class="mono" style="margin-top:6px">H7 cap arithmetic: ${r.h7.valence} &times; ${r.h7.intensity} &times; 0.7 = ${r.h7.cap.toFixed(3)} &rarr; mouth_corners ${r.h7.shown}</div>`;
+  $("chVisual").innerHTML = `<div class="facebox">${faceSVG(v)}<div class="faceparams">${rows || '<span class="note">no visual parameters in this state</span>'}</div></div>`;
+
+  // Motion
+  const m = s.motion || {};
+  let mo = "";
+  if (typeof m.disclosure_pause_ms === "number") mo += barRow("disclosure pause", Math.min(m.disclosure_pause_ms, 1000), 0, 1000, m.disclosure_pause_ms + " ms");
+  if (typeof m.rate === "number") mo += barRow("speech rate", m.rate, 0, 1.5, m.rate + "\u00D7");
+  if (m.gesture) mo += textRow("gesture", m.gesture);
+  $("chMotion").innerHTML = mo || '<span class="note">no motion parameters in this state</span>';
+
+  // Sense (H6)
+  if (s.sense && s.sense.seen === null) {
+    $("chSense").innerHTML = `<div class="mono">seen = null &rarr; rendered as: <strong>no input &mdash; not invented</strong> (H6). The renderer does not fill a silent channel.</div>`;
+  } else if (s.sense && typeof s.sense.seen === "string") {
+    $("chSense").innerHTML = `<div class="mono">seen: ${esc(s.sense.seen)}</div>`;
+  } else {
+    $("chSense").innerHTML = `<span class="note">No sense channel recorded in this episode state.</span>`;
+  }
+}
+
+// ---------- theme ----------
+const tb = $("themeBtn"); let mode = "auto";
+try { mode = localStorage.getItem("thox-demo-theme") || "auto"; } catch (err) {}
+function applyTheme() {
+  if (mode === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", mode);
+  tb.textContent = "Theme: " + mode;
+  try { localStorage.setItem("thox-demo-theme", mode); } catch (err) {}
+}
+tb.onclick = () => { mode = mode === "auto" ? "dark" : mode === "dark" ? "light" : "auto"; applyTheme(); };
+applyTheme();
+
+sel.value = "0";
+loadEpisode();
+</script>
+</body>
+</html>

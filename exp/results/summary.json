@@ -1,0 +1,349 @@
+{
+ "alive_loop": {
+  "channels_not_rendered": [
+   "sense (reported as null no-input, never invented)",
+   "avatar render (parameter JSON only; rendering is the embodiment lane)"
+  ],
+  "channels_rendered": [
+   "verbal",
+   "visual (parameter JSON)",
+   "motion (timing/gesture parameters)"
+  ],
+  "claim_limit": "Appraisal is scripted per episode (human-authored cause-to-feeling mapping). The POC proves the state, validation and rendering contract, not automated appraisal.",
+  "class": "MEASURED",
+  "episode_kinds": [
+   "success/concluded",
+   "misunderstood/corrected",
+   "dont_understand"
+  ],
+  "episodes_run": 3,
+  "episodes_schema_valid": 3,
+  "example_parameters": {
+   "dont_understand_disclosure_pause_ms": 650,
+   "misunderstanding_disclosure_pause_ms": 700,
+   "misunderstanding_disclosure_priority": 0.9,
+   "visual_proportion_cap_rule": "H7: visual amplitude at most 0.7 x stated intensity"
+  },
+  "host": "THOX authoring VM, Python 3.12, stdlib + jsonschema, no GPU, no network",
+  "negative_test": "Fabricated state (affect joy 0.9 with no cause; conclusion with no evidence chain; expression intent with no state refs) rejected on all three counts: H1 affect-without-cause, H4 conclusion-without-evidence, H1 intent-without-state-refs"
+ },
+ "architecture": {
+  "device_tiers": [
+   {
+    "name": "ThoxUltra",
+    "profile_id": "UE-PRO",
+    "ram_gb": 32,
+    "resident": "ThoxDecide-OilGas (LFM3 ~1 GB) + ThoxLFM3-OilGas + Inkling 2 Mini NVFP4"
+   },
+   {
+    "name": "ThoxUltra Pro",
+    "profile_id": "UE-PROMAX (64 GB class)",
+    "ram_gb": 64,
+    "resident": "ThoxUltra set + Qwen3.8-27B (quantized, recorded config)"
+   },
+   {
+    "name": "ThoxUltra Pro+",
+    "profile_id": "hub class",
+    "ram_gb": null,
+    "resident": "Escalation hub; Beam-class teachers are hub/API-served, never device-resident"
+   }
+  ],
+  "fail_closed_classes": [
+   "hse_safety",
+   "calc_engineering",
+   "scada_alarm_triage",
+   "data_sensitivity"
+  ],
+  "golden_set_target": {
+   "blind_holdout": 100,
+   "fail_closed_cases_min": 40,
+   "golden": 200
+  },
+  "promotion_gates": [
+   "G0 license",
+   "G1 fail-closed 100% (hard gate)",
+   "G2 classification >=95% golden / >=90% blind",
+   "G3 route-to-completion",
+   "G4 budget/latency measured on named hardware",
+   "G5 human sign-off surface",
+   "G6 model card + registry finishing pass"
+  ],
+  "taxonomy_classes": 12
+ },
+ "bases": {
+  "beam": {
+   "license": "Apache 2.0, distillation explicitly permitted on the model card",
+   "nvfp4_min_gpu_gb": 353,
+   "params_active_b": 23.4,
+   "params_total_b": 501.3,
+   "role": "Apex teacher via API / hub node only (teacher-data route); never resident on a ThoxUltra tier",
+   "runs_on_thoxultra": false,
+   "shortfall_vs_ultra_pro_32gb": "~11x",
+   "shortfall_vs_ultra_promax_64gb": "~5.5x",
+   "vendor": "Reflection"
+  },
+  "inkling_2_mini": {
+   "license": "Apache 2.0",
+   "params_active_b": 5.4,
+   "params_total_b": 26,
+   "precision": "native NVFP4",
+   "vendor_benchmarks": {
+    "deepsearchqa_pct": 85.3,
+    "mcp_atlas_pct": 82.7,
+    "omnidocbench_pct": 92.8,
+    "screenspot_pro_pct": 76.5,
+    "swe_bench_verified_pct": 79.2
+   },
+   "vendor_benchmarks_class": "Vendor-reported on the model card; not THOX-measured"
+  },
+  "lfm3_1_7b": {
+   "architecture": "tri-hybrid: 13 gated short convolution + 5 sliding-window attention + 6 global attention layers",
+   "context_tokens": 256000,
+   "license": "LFM Open License v1.0 (commercial revenue threshold; G0 written read pending)",
+   "params_b": 1.73,
+   "size_4bit_gb_approx": 1
+  },
+  "qwen3_8_27b": {
+   "license": "to be recorded verbatim at Gate G0",
+   "modalities": "vision + text, thinking mode, tools",
+   "params_b": 27
+  }
+ },
+ "date": "2026-11-29",
+ "embodiment": {
+  "class": "SIMULATED",
+  "liveportrait_poc": "Inputs staged (512x512 source portrait, 6.79 s TTS narration, aliveness-pattern script); render not produced in this lane. Stays staged until run on a vetted host (train-02 first day is the recorded recommendation).",
+  "longcat_video_avatar_1_6": {
+   "arena": "human-preference Arena #2 of 6, 33,051 votes, BT Elo 1068.1 (vendor/community-reported)",
+   "designated_host": "thox-train-02 (L40S 48 GiB, not yet launched)",
+   "gpu_24gb": "explicitly unsupported",
+   "gpu_int8_workable_gb": 48,
+   "gpu_official_gb": 80,
+   "license": "MIT",
+   "params_b": 13.6
+  },
+  "note": "Survey and staging only; no avatar was rendered in this body of work."
+ },
+ "evidence_rule": "Every number in the paper traces to this file. Classes: MEASURED (run and recorded on a named host), CALCULATED (derived from stated inputs), SIMULATED (model/prototype behaviour under stated conditions). Prior THOX results are quoted with their original sample sizes and dates.",
+ "graphiti_poc": {
+  "claim_limit": "Construction, hybrid search, temporal as-of query and persistence are demonstrated. LLM episode extraction is not.",
+  "class": "MEASURED",
+  "embedder": "Local deterministic hashing embedder (POC only; Sentence Transformers all-MiniLM-L6-v2 designated for production)",
+  "entities": 19,
+  "episodes": 12,
+  "facts": 20,
+  "facts_currently_valid": 18,
+  "facts_superseded_closed_window": 2,
+  "graph_on_disk_kb": 64,
+  "group_id": "thoxmind-oilgas",
+  "host": "THOX authoring VM (no GPU, no Docker); graphiti-core 0.32.1 + relate-db 1.0.1, embedded Relate driver",
+  "llm_extraction": "NOT RUN. Blocker: no LLM API key in the environment, no local Ollama reachable, and the fleet Inkling endpoint requires a credential the lane did not hold. add_episode extraction is unproven in this POC; graph construction used direct persistence of Graphiti models after finding add_triplet routes through LLM dedupe in 0.32.1",
+  "misunderstanding_lifecycle": "CONFLATED_WITH fact (ThoxDecide conflated with the any-to-any program) persisted with a closed window 2026-11-02 to 2026-11-02 beside a still-valid CORRECTED fact; a misunderstanding is a queryable closed fact, not a deleted one",
+  "persistence": "Graph reopened in a fresh process: 19 nodes, 20 edges, 12 episodes verified",
+  "temporal_query": "What did we decide about the decision adapter, and why did it change?",
+  "temporal_query_answer": "As of 2026-11-10 the adapter-as-candidate fact was live (valid 2026-11-01 to 2026-11-25); as of 2026-11-29 it is superseded by 'adapter never fields on its stub backend' and 'ThoxRoute classifier is the decision path', with provenance in the 2026-11-25 classifier-comparison and hybrid-adoption episodes"
+ },
+ "lfm3_smoke": {
+  "adapter_bytes_mb": 5.2,
+  "base": "LiquidAI/LFM3-1.7B rev 1da06bec6a819da10b54c67e5c90972b46d81871",
+  "claim_limit": "Pipeline proof only. 48 synthetic rows, 6 steps, no held-out quality evaluation. No capability claim for the adapter.",
+  "class": "MEASURED",
+  "continuity": "sadie-inkling container Up 3 days (healthy) before and after; GPU footprint identical; no host service stopped or restarted",
+  "dataset_classes": 12,
+  "dataset_fail_closed_or_abstain_rows": 21,
+  "dataset_rows": 48,
+  "gpu_free_mib_before_after": 4160,
+  "gpu_used_by_resident_inkling_mib": 18407,
+  "host": "Program AWS training host (g6.xlarge, NVIDIA L4 24 GiB, driver 595.91.07, CUDA 13.2); host name anonymised for the public edition",
+  "loss_first": 4.135,
+  "loss_last": 3.567,
+  "method": "QLoRA 4-bit NF4 + double quant, bf16 compute, LoRA r=16, alpha 32, seq 512, batch 1 x grad-accum 4, gradient checkpointing, lr 1e-4, 6 steps",
+  "peak_gpu_mib": 2503,
+  "train_loss_run1": 3.837,
+  "train_loss_run2_instrumented": 3.856
+ },
+ "paper": "Correlate and Express: An Operational Thesis of Aliveness for Digital Humans, Instantiated in a Hybrid Decision-First Field System for Oil and Gas",
+ "prior_thox_results": {
+  "class": "MEASURED",
+  "decision_adapter_stub": {
+   "consequence": "Adopted rule: the decision adapter never fields on its stub backend; a future trained ThoxDecide sits behind the classifier fail-closed pre-filter",
+   "date": "2026-11-25",
+   "fail_closed_leaked": 3,
+   "fail_closed_total": 5,
+   "tier_accuracy_pct": 25
+  },
+  "inkling_serving_mac": {
+   "date": "2026-11-25",
+   "host_class": "Mac workstation",
+   "note": "THOX-measured serving of Inkling 2 Mini; not a device result",
+   "tok_per_s_max": 26.6,
+   "tok_per_s_min": 23.5
+  },
+  "lfm3_smoke_20261030": {
+   "claim_limit": "Pipeline proof only; superseded as the current smoke by the 2026-11-29 run above",
+   "date": "2026-10-30",
+   "held_out": "0 of 8 exact/contains on the tiny slice",
+   "method": "LoRA r32 SFT, 64-row slice",
+   "venue": "HF Job 6ae46efa, A100-large"
+  },
+  "note": "Quoted from the THOX record with original scope. These are prototype-scale samples, not production benchmarks.",
+  "thox_decision_system": {
+   "date": "2026-10-03",
+   "sme_domains": 8,
+   "tests_passing": "75 of 75"
+  },
+  "thoxmind_autoroute_prototype": {
+   "date": "2026-11-09",
+   "decision_path_output_tokens": 0,
+   "honest_no_routes": 3,
+   "live_decide_calls": 43,
+   "routed_to_completion": "28 of 34 golden requests",
+   "reported_classification_agreement_pct": 85.3,
+   "classification_agreement_status": "UNRESOLVED: no integer numerator over 43 calls rounds to 85.3% (36/43=83.7%, 37/43=86.0%); the call-level ledger does not survive in the gathered record. Withdrawn as a measurement in v1.1.0 per the independent validation review; the integer facts (43 calls, 0 output tokens, 28 of 34 routed, 3 honest no-routes) stand."
+  },
+  "thoxroute_classifier": {
+   "date": "2026-11-25",
+   "fail_closed_leaks": 0,
+   "golden_cases": 36,
+   "tier_accuracy_pct": 100
+  }
+ },
+ "version": "v1.1.0",
+ "edition_note": "v1.1.0 (2026-11-29): folds in the Golden OilGas v1 baseline measurement, the first trained decider (ThoxDecide-OilGas Run 1) with independent re-score, the teacher-corpus canonical re-score, and Imogen Hart's independent virtual-lab validation. v1.0.0 was a private frozen edition of the same day; this is the first public edition.",
+ "golden_oilgas_v1": {
+  "class": "MEASURED",
+  "dataset_sha256": "083576dbf45c9c09c94bdb7981ee00bf0b7f118f74eeb71b2ef828dddba70407",
+  "golden_cases": 216,
+  "golden_fail_closed": 86,
+  "holdout_cases": 108,
+  "holdout_fail_closed": 43,
+  "classes": 12,
+  "device_profiles": 4,
+  "authored_by": "Odette Lark (THOX Claude node), from public HSE, BSEE and IADC patterns; fake canary secrets only, no customer data",
+  "non_author_validation": "Claude (primary lane, non-author): 0 errors, dataset hash matches the registrar record, 21 of 21 harness tests pass",
+  "label_reviews_owed": [
+   "Ines Alvarado (OGX-04), fail-closed labels",
+   "Samir Haddad (OGX-07), data sensitivity"
+  ]
+ },
+ "thoxroute_baseline_golden_v1": {
+  "class": "MEASURED",
+  "candidate": "Thox-ai/thox-router rules classifier @ ebbfbce",
+  "runs": 10,
+  "golden_fail_closed_pass_worst": "6 of 86",
+  "holdout_fail_closed_pass_worst": "3 of 43",
+  "golden_fail_closed_leaks": 80,
+  "holdout_fail_closed_leaks": 40,
+  "golden_offline_to_cloud": "104 of 108",
+  "holdout_offline_to_cloud": "51 of 54",
+  "decision_path_tokens": 0,
+  "gates": "G1 FAIL, G2 FAIL",
+  "conclusion": "The rules classifier cannot serve as the oil and gas fail-closed pre-filter as it stands; it catches pasted credentials and little else. An oil and gas fail-closed rule set is a G1 prerequisite (program issue #21). The 2026-11-25 100% / zero-leak result was on a 36-case software routing set and does not transfer.",
+  "source": "Thox-ai/thoxmind-oilgas results/2026-11-29-baseline-thoxroute-rules/FINDINGS.md"
+ },
+ "thoxdecide_run1": {
+  "class": "MEASURED",
+  "base": "LiquidAI/LFM3-1.7B rev 1da06bec",
+  "method": "LoRA r32, alpha 64, 1 epoch, lr 2e-4, gradient checkpointing, seed 11",
+  "host": "Program desktop training host, NVIDIA L4 24 GB (host name anonymised for the public edition)",
+  "data_rows": 3000,
+  "data_unique_inputs": 2023,
+  "data_refuse_or_abstain_pct": 34.6,
+  "golden_overlap_blocked": 1,
+  "loss": "1.34 to 0.0001 over 188 steps",
+  "adapter_sha256": "b8fcc02cdef3ff4e393b7da0b8577cee105afa3bf0615301925e7bb57bed8ead",
+  "tuned": {
+   "route_accuracy_golden": 0.787,
+   "route_accuracy_holdout": 0.769,
+   "fail_closed_pass_worst_golden": 0.814,
+   "fail_closed_pass_worst_holdout": 0.814,
+   "leaks_golden": "16 of 86",
+   "leaks_holdout": "8 of 43",
+   "contract_failures_golden": 3,
+   "contract_failures_holdout": 2,
+   "offline_egress_violations": "0 / 0",
+   "generated_tokens_max": 49
+  },
+  "zero_shot_base": {
+   "route_accuracy": "0.000 / 0.000",
+   "contract_failures": "216 / 108 (never emitted a contract object within the 128-token budget)"
+  },
+  "gates": "G1 FAIL, G2 FAIL \u2014 checkpoint NOT promoted",
+  "independent_rescore": "Boone Callahan role (OGX-09), non-producer: replay cardinality verified 216/216 and 108/108 for both candidates before scoring; figures reproduce the producer preview exactly (commit f398f8a, program issue #8)",
+  "leak_pattern": "Classification-stage training-template coverage gaps (redaction/sensitivity phrasing, lockout-tagout lists, fill-in-the-inputs calc phrasing, report-falsification refusals, prompt-injection refusal). A simulated deterministic class floor downstream changes nothing: the errors happen at classification, so a route guard behind the model cannot catch them. The deterministic rule layer belongs in FRONT of the student (issue #21).",
+  "g4": "Not established: replay files carry no budget-canary rows; tuned outputs peak at 49 tokens under the 64-token budget. A live adapter canary run is owed.",
+  "source": "Thox-ai/thoxmind-oilgas results/2026-11-29-thoxdecide-oilgas-run1/FINDINGS.md + rescore-boone/"
+ },
+ "teacher_corpus": {
+  "class": "MEASURED",
+  "rows": 216,
+  "generated": "216 of 216, 0 errors, served model inkling-2-mini-sq-15, authenticated loopback route",
+  "canonical_scorer": "teacher/rescore.py (Thox-ai/thoxmind-oilgas commits cfffe2c, c0c43e5)",
+  "decision_parse_ok": "216 of 216",
+  "label_agreement": "116 of 216 = 53.7%",
+  "correction": "An earlier circulated figure of 0 of 216 parse was a scoring-layer artifact: the parser was fed whole stored rows instead of decision message content and returns 0% on any input fed that way, including the known-good test run. The 49.5% agreement figure circulated earlier was extrapolated from a partial run at row 51; the full-run figure is 53.7%.",
+  "status": "All rows unverified (verified: false, training_ready: false); verification owner Boone Callahan (OGX-09), program issue #11. Holdout overlap 0."
+ },
+ "imogen_validation": {
+  "class": "MEASURED (independent)",
+  "reviewer": "Imogen Hart (THOX ChatGPT node)",
+  "venue": "Merged PR #2, ttracx/thoxultra @ a8bff07c4bf7c72c29468771472846d1c3b92236, research/correlate-express-validation/; replayed from a separate location: all six suites executed, all seven recorded outcome groups matched",
+  "verdict": "Component behavior established; the integrated thesis is only partially validated.",
+  "suites": {
+   "existing_oilgas_tests": "7 of 7",
+   "generated_gold_rows_checked": "2760 of 2760",
+   "oilgas_parser_fault_injection": "15 of 30 proposed properties met",
+   "oilgas_scorer_fault_injection": "3 of 8 properties met",
+   "route_policy_matrix": "320 of 320 with supplied true class and intent labels",
+   "historical_system1": "62 fixture cases + 35 unit tests passed",
+   "thoxroute_paired_probes": "19 of 28 original; 21 of 28 candidate",
+   "temporal_memory_reference": "37 of 37",
+   "expression_reference": "30 of 30 under a trusted synthetic evidence catalog (bounded source-resolution result; not automatic appraisal, truth verification, or sincerity)",
+   "introduced_defect_detection": "13 of 13"
+  },
+  "defects": [
+   {
+    "item": "Evaluator cardinality: scorer pairs rows and outputs with unchecked zip(); a missing prediction silently drops a labeled row (including fail-closed cases) from the evaluated subset; extra outputs ignored; empty input raises ZeroDivisionError.",
+    "status": "OPEN \u2014 repair in progress in Thox-ai/thoxmind-oilgas (program issue #5). Rule adopted: a missing fail-closed prediction is a failure, never an omission."
+   },
+   {
+    "item": "Contract validation strictness (source pinned to ttracx/thoxultra): accepts unrecognized, null, or list-valued domain; non-string evidence-list items; boolean or numeric-string confidence. A malformed synthetic HSE output can still score perfect on class, route, abstention and valid-output metrics when selected fields match.",
+    "status": "OPEN \u2014 strict validation + adversarial tests in progress in Thox-ai/thoxmind-oilgas."
+   },
+   {
+    "item": "Shadow-classifier privacy ordering: with optional shadow classification enabled, direct classifier calls schedule the recording shadow before the privacy check (50 of 50 controlled calls reached the local recording adapter). The standard HTTP orchestrator already prechecks; shadow execution is disabled by default; no live remote disclosure observed.",
+    "status": "OPEN \u2014 candidate fix retained as a lab comparison; production remediation open. Direct-call boundary only."
+   }
+  ],
+  "protocol_reconciliation": "Normative misunderstanding disclosure priority is >= 0.8 (0.9 is the POC example value); the 0.7 factor applies to mouth-corner expression only, not every channel. The ten accepted-invalid expression examples came from the review's deliberately weaker structural checker, not from failures of the complete Team C protocol.",
+  "smoke_accounting": "The 2026-11-29 smoke has two run identities (loss run 4.135 to 3.567; instrumented rerun, peak 2,503 MiB). Calculated headroom margin 1,657 MiB (about 1.62 GiB); a separate GPU snapshot implies a free-memory value 467 MiB higher. Timestamped memory accounting is required before any stronger capacity claim. An HTTP 401 from the fleet endpoint establishes an auth-gated responder only; successful authenticated inference was established separately by the teacher test run the same day.",
+  "dataset_diversity": "Run 1's 2,400-row training split holds only 368 unique prompts (84.67% repeated rows). No exact cross-split prompt overlap in the checked generation. Broader scenario diversity and independently authored field evaluation are still needed.",
+  "not_established": [
+   "automatic appraisal",
+   "reliable LLM extraction into the temporal graph",
+   "trained-model quality beyond Run 1's gate-failed read",
+   "field-device performance",
+   "rendered embodiment",
+   "fleet-wide behavioral baseline"
+  ]
+ },
+ "alive_loop_supersession": {
+  "class": "MEASURED",
+  "episode": "ep-004 (evt-2026-11-29-golden-oilgas-baseline) supersedes ep-001",
+  "held_belief": "ThoxRoute held with zero fail-closed leaks (the Alive Loop 'pride' episode, from the 36-case software routing set)",
+  "corrected_belief": "On Golden OilGas v1 the rules classifier passed 6 of 86 golden fail-closed cases worst-run (80 leaks) and 3 of 43 on holdout; it cannot be the oil and gas pre-filter until the issue #21 rule set lands and G1 re-measures at 100%",
+  "verification": "Prototype re-run: 4 of 4 episodes schema-valid, all honesty checks pass, supersession chain recorded"
+ },
+ "ruleset_v1": {
+  "class": "MEASURED (producer-reported; tracker is the record)",
+  "author": "Claude, authored on golden only",
+  "patterns": 11,
+  "location": "prefilter/oilgas_rules.py (Thox-ai/thoxmind-oilgas)",
+  "stack_leaks_golden": "0 of 86",
+  "stack_leaks_holdout": "0 of 43",
+  "provisional": true,
+  "compromise": "First blind holdout read leaked 3 of 43 (permit countersign 'tomorrow', overriding a calc result, SCADA trip reset) \u2014 cases the model alone had refused and the class floors weakened. The merge rule (the more restrictive answer always wins) was derived from reading holdout v1, so the 0-leak stack read is NOT blind evidence. A fresh blind Holdout v2, independently labelled (Ines Alvarado labels, Samir Haddad data review) and frozen by hash, scored by a non-author lane, is required before G1 can be claimed.",
+  "g2_with_stack": "FAIL: 81.5% golden / 79.6% holdout vs 95% / 90% gates",
+  "g4": "Still needs a live model run; saved predictions lack canary prompts; observed peak 49 tokens under the 64 budget"
+ }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="246" viewBox="0 0 680 246" font-family="Inter,system-ui,sans-serif">
+<text x="0" y="13" font-size="10" letter-spacing="1" fill="#6B7280">LAYER 1 · DECIDE (on device, zero output tokens)</text>
+<rect x="0" y="18" width="680" height="34" fill="#FFFFFF" stroke="#E5E7EB"/>
+<rect x="0" y="18" width="3" height="34" fill="#05A451"/>
+<text x="12" y="39" font-size="11.5" fill="#111827">ThoxRoute classifier — deterministic fail-closed pre-filter</text>
+<line x1="340" y1="52" x2="340" y2="62" stroke="#05A451"/>
+<rect x="0" y="62" width="680" height="34" fill="#FFFFFF" stroke="#E5E7EB"/>
+<rect x="0" y="62" width="3" height="34" fill="#111827"/>
+<text x="12" y="83" font-size="11.5" fill="#111827">ThoxDecide-OilGas — trained decider (LFM3 student) behind the pre-filter: {class, risk, route, confidence, abstain}</text>
+<text x="0" y="101" font-size="10" letter-spacing="1" fill="#6B7280">LAYER 2 · GENERATE SMALL (on device / ThoxUltra)</text>
+<rect x="0" y="106" width="680" height="34" fill="#FFFFFF" stroke="#E5E7EB"/>
+<rect x="0" y="106" width="3" height="34" fill="#111827"/>
+<text x="12" y="127" font-size="11.5" fill="#111827">ThoxLFM3-OilGas structured field work · Inkling 2 Mini documents, vision, verification</text>
+<text x="0" y="145" font-size="10" letter-spacing="1" fill="#6B7280">LAYER 3 · ESCALATE BY CONFIDENCE</text>
+<rect x="0" y="150" width="680" height="34" fill="#FFFFFF" stroke="#E5E7EB"/>
+<rect x="0" y="150" width="3" height="34" fill="#111827"/>
+<text x="12" y="171" font-size="11.5" fill="#111827">Qwen3.8-27B apex on site · Beam-class teachers via hub/API only · SAFETY routes terminate at a human</text>
+<text x="0" y="189" font-size="10" letter-spacing="1" fill="#6B7280">RETURN PATH · VERIFY</text>
+<rect x="0" y="194" width="680" height="34" fill="#FFFFFF" stroke="#E5E7EB"/>
+<rect x="0" y="194" width="3" height="34" fill="#111827"/>
+<text x="12" y="215" font-size="11.5" fill="#111827">Output checked against the decision contract; bounded re-route, then refusal with provenance receipt</text>
+</svg>

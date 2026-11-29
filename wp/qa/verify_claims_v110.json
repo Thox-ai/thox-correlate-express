@@ -1,0 +1,69 @@
+{
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "baseline golden pass",
+   "pass": true
+  },
+  {
+   "check": "baseline holdout pass",
+   "pass": true
+  },
+  {
+   "check": "baseline leaks",
+   "pass": true
+  },
+  {
+   "check": "offline to cloud (golden, as printed)",
+   "pass": true
+  },
+  {
+   "check": "run1 route acc",
+   "pass": true
+  },
+  {
+   "check": "run1 leaks",
+   "pass": true
+  },
+  {
+   "check": "run1 tokens",
+   "pass": true
+  },
+  {
+   "check": "teacher parse",
+   "pass": true
+  },
+  {
+   "check": "teacher agreement",
+   "pass": true
+  },
+  {
+   "check": "matrix 320",
+   "pass": true
+  },
+  {
+   "check": "dataset hash",
+   "pass": true
+  },
+  {
+   "check": "verdict printed",
+   "pass": true
+  },
+  {
+   "check": "85.3 only in withdrawal/change-list contexts",
+   "pass": true
+  },
+  {
+   "check": "no host names",
+   "pass": true
+  },
+  {
+   "check": "no consent gate language",
+   "pass": true
+  },
+  {
+   "check": "48 refs",
+   "pass": true
+  }
+ ]
+}

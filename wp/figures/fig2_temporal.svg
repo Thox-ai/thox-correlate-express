@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="212" viewBox="0 0 680 212" font-family="Inter,system-ui,sans-serif">
+<line x1="270.0" y1="6" x2="270.0" y2="206" stroke="#E5E7EB" stroke-dasharray="3 3"/>
+<text x="274.0" y="14" font-size="9.5" fill="#6B7280">query as of 2026-11-10</text>
+<text x="0" y="37" font-size="10.5" fill="#111827">Adapter = candidate decision path</text>
+<text x="680" y="37" font-size="9" fill="#6B7280" text-anchor="end">2026-11-01 → 2026-11-25 · SUPERSEDED</text>
+<rect x="90.0" y="43" width="480.0" height="7" fill="#6B7280" opacity="0.55"/>
+<text x="0" y="73" font-size="10.5" fill="#111827">Adapter barred from stub fielding</text>
+<text x="680" y="73" font-size="9" fill="#6B7280" text-anchor="end">2026-11-25 → live</text>
+<rect x="570.0" y="79" width="80.0" height="7" fill="#05A451" opacity="1"/>
+<text x="0" y="109" font-size="10.5" fill="#111827">Classifier is the decision path</text>
+<text x="680" y="109" font-size="9" fill="#6B7280" text-anchor="end">2026-11-25 → live</text>
+<rect x="570.0" y="115" width="80.0" height="7" fill="#05A451" opacity="1"/>
+<text x="0" y="145" font-size="10.5" fill="#111827">ThoxDecide conflated with any-to-any</text>
+<text x="680" y="145" font-size="9" fill="#6B7280" text-anchor="end">2026-11-02 · closed (misunderstanding)</text>
+<rect x="110.0" y="151" width="12.0" height="7" fill="#6B7280" opacity="0.55"/>
+<text x="0" y="181" font-size="10.5" fill="#111827">Correction of the conflation</text>
+<text x="680" y="181" font-size="9" fill="#6B7280" text-anchor="end">2026-11-02 → live</text>
+<rect x="122.0" y="187" width="528.0" height="7" fill="#05A451" opacity="1"/>
+</svg>

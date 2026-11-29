@@ -1,0 +1,483 @@
+{
+  "zep-graphiti": {
+    "authors": [
+      "Preston Rasmussen",
+      "Pavlo Paliychuk",
+      "Travis Beauvais",
+      "Jack Ryan",
+      "Daniel Chalef"
+    ],
+    "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+    "venue": "arXiv:2501.13956 [FOUNDATION - Dec 2024 window expansion: Jan 2025, just outside Jun 2025 window, direct foundation for topic 1]",
+    "published": "2025-01-20",
+    "updated": "2025-01-20",
+    "url": "https://arxiv.org/abs/2501.13956",
+    "finding": "Graphiti maintains a bi-temporal knowledge graph that invalidates rather than deletes facts, reporting 94.8% on Deep Memory Retrieval versus 93.4% for MemGPT and up to 18.5 points improvement on LongMemEval with about 90% lower latency.",
+    "verified_via": "browser.search result showing arXiv abs page with authors, submitted 20 Jan 2025, abstract and full-text HTML"
+  },
+  "mem0": {
+    "authors": [
+      "Prateek Chhikara",
+      "Dev Khant",
+      "Saket Aryan",
+      "Taranjeet Singh",
+      "Deshraj Yadav"
+    ],
+    "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+    "venue": "arXiv:2504.19413",
+    "published": "2025-04-28",
+    "updated": "2025-04-28",
+    "url": "https://arxiv.org/abs/2504.19413",
+    "finding": "Mem0 dynamically extracts, consolidates and retrieves salient conversational facts, with a graph variant adding only about 2 points over the base system while cutting p95 latency by 91% versus full-context on LOCOMO.",
+    "verified_via": "browser.open arXiv abs page 2504.19413 (submitted 28 Apr 2025, abstract) plus search full text"
+  },
+  "a-mem": {
+    "authors": [
+      "Wujiang Xu",
+      "Zujie Liang",
+      "Kai Mei",
+      "Hang Gao",
+      "Juntao Tan",
+      "Yongfeng Zhang"
+    ],
+    "title": "A-MEM: Agentic Memory for LLM Agents",
+    "venue": "arXiv:2502.12110",
+    "published": "2025-02-17",
+    "updated": "2025-10-08",
+    "url": "https://arxiv.org/abs/2502.12110",
+    "finding": "A-MEM organises memories as Zettelkasten-style linked notes that generate links and evolve existing notes when new memories arrive, rather than using fixed memory operations.",
+    "verified_via": "browser.open arXiv abs page 2502.12110 (v1 17 Feb 2025, v11 8 Oct 2025)"
+  },
+  "hipporag2": {
+    "authors": [
+      "Bernal Jiménez Gutiérrez",
+      "Yiheng Shu",
+      "Weijian Qi",
+      "Sizhe Zhou",
+      "Yu Su"
+    ],
+    "title": "From RAG to Memory: Non-Parametric Continual Learning for Large Language Models",
+    "venue": "arXiv:2502.14802; ICML 2025 (PMLR 267)",
+    "published": "2025-02-20",
+    "updated": "2025-06-19",
+    "url": "https://arxiv.org/abs/2502.14802",
+    "finding": "HippoRAG 2 adds deeper passage integration and online LLM filtering to Personalized PageRank over a knowledge graph, gaining about 7 points on associative memory over a strong embedding baseline without losing factual performance.",
+    "verified_via": "browser.open arXiv abs page 2502.14802 (v1 20 Feb 2025, v2 19 Jun 2025)"
+  },
+  "longcat-avatar-15": {
+    "authors": [
+      "Meituan LongCat Team",
+      "Xunliang Cai",
+      "Meng Cheng",
+      "Feng Gao",
+      "Zhe Kong",
+      "Jiamu Li",
+      "Le Li",
+      "Weiheng Li",
+      "Hongyu Liu",
+      "Shuai Tan",
+      "Xiaoming Wei",
+      "Tianyu Yang",
+      "Yong Zhang"
+    ],
+    "title": "LongCat-Video-Avatar 1.5 Technical Report",
+    "venue": "arXiv:2605.26486",
+    "published": "2026-05-26",
+    "updated": "2026-05-26",
+    "url": "https://arxiv.org/abs/2605.26486",
+    "finding": "Version 1.5 prioritises production stability for audio-driven avatars, using Whisper-large, GRPO and step distillation to 8 NFE to keep lip sync and identity consistent over long videos, validated on over 500 cases.",
+    "verified_via": "browser.search arXiv abs and HTML full text 2605.26486 (submitted 26 May 2026)"
+  },
+  "longcat-avatar-16": {
+    "authors": [
+      "Meituan LongCat Team",
+      "Xunliang Cai",
+      "Yiqi Chen",
+      "Feng Gao",
+      "Xiaoyu Kong",
+      "Le Li",
+      "Hongyu Liu",
+      "Xiaoming Wei",
+      "Tianyu Yang",
+      "Yong Zhang",
+      "Sijie Zhao"
+    ],
+    "title": "LongCat-Video-Avatar 1.6 Technical Report",
+    "venue": "arXiv:2611.18822",
+    "published": "2026-11-13",
+    "updated": "2026-11-17",
+    "url": "https://arxiv.org/abs/2611.18822",
+    "finding": "Version 1.6 adds GRPO, revised guidance for DMD few-step distillation and long-video on-policy self-distillation to reduce error accumulation, enabling videos over 10 minutes and winning arena comparisons against its predecessor and commercial systems (33,051 votes).",
+    "verified_via": "browser.search arXiv abs and HTML full text 2611.18822 (v1 13 Nov 2026, v2 17 Nov 2026)"
+  },
+  "liveportrait": {
+    "authors": [
+      "Jianzhu Guo",
+      "Dingyun Zhang",
+      "Xiaoqiang Liu",
+      "Zhizhou Zhong",
+      "Yuan Zhang",
+      "Pengfei Wan",
+      "Di Zhang"
+    ],
+    "title": "LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control",
+    "venue": "arXiv:2407.03168 [FOUNDATION - pre-window, Dec 2024 expansion]",
+    "published": "2024-07-03",
+    "updated": "2025-02-28",
+    "url": "https://arxiv.org/abs/2407.03168",
+    "finding": "LivePortrait uses implicit keypoints rather than diffusion for video-driven portrait animation, reaching 12.8 ms per frame on an RTX 4090, which makes it the efficiency and controllability counterpoint to diffusion avatars.",
+    "verified_via": "browser.search arXiv/HF pages and project page (submitted 3 Jul 2024, updated 28 Feb 2025 per SciRate listing)"
+  },
+  "emo": {
+    "authors": [
+      "Linrui Tian",
+      "Qi Wang",
+      "Bang Zhang",
+      "Liefeng Bo"
+    ],
+    "title": "EMO: Emote Portrait Alive -- Generating Expressive Portrait Videos with Audio2Video Diffusion Model under Weak Conditions",
+    "venue": "arXiv:2402.17485; ECCV 2024 [FOUNDATION - pre-window]",
+    "published": "2024-02-27",
+    "updated": "2024-08-08",
+    "url": "https://arxiv.org/abs/2402.17485",
+    "finding": "EMO generates expressive talking and singing portrait video directly from audio and a single image without intermediate 3D models or landmarks, establishing the expressive end of audio-driven animation.",
+    "verified_via": "browser.search arXiv abs page (v1 27 Feb 2024, v3 8 Aug 2024)"
+  },
+  "vasa1": {
+    "authors": [
+      "Sicheng Xu",
+      "Guojun Chen",
+      "Yu-Xiao Guo",
+      "Jiaolong Yang",
+      "Chong Li",
+      "Zhenyu Zang",
+      "Yizhong Zhang",
+      "Xin Tong",
+      "Baining Guo"
+    ],
+    "title": "VASA-1: Lifelike Audio-Driven Talking Faces Generated in Real Time",
+    "venue": "arXiv:2404.10667; NeurIPS 2024 [FOUNDATION - pre-window]",
+    "published": "2024-04-16",
+    "updated": "2024-10-31",
+    "url": "https://arxiv.org/abs/2404.10667",
+    "finding": "VASA-1 generates 512x512 talking faces at up to 40 FPS from one image and audio by diffusing holistic facial dynamics in a disentangled face latent space.",
+    "verified_via": "browser.search arXiv abs page (v1 16 Apr 2024, v2 31 Oct 2024, NeurIPS 2024 oral)"
+  },
+  "aniportrait": {
+    "authors": [
+      "Huawei Wei",
+      "Zejun Yang",
+      "Zhisheng Wang"
+    ],
+    "title": "AniPortrait: Audio-Driven Synthesis of Photorealistic Portrait Animation",
+    "venue": "arXiv:2403.17694 [FOUNDATION - pre-window]",
+    "published": "2024-03-26",
+    "updated": "2024-03-26",
+    "url": "https://arxiv.org/abs/2403.17694",
+    "finding": "AniPortrait uses a two-stage route from audio to 3D mesh and 2D landmarks and then to diffusion video, illustrating the intermediate-representation design that later systems moved away from.",
+    "verified_via": "browser.search arXiv abs page (submitted 26 Mar 2024)"
+  },
+  "hallo": {
+    "authors": [
+      "Mingwang Xu",
+      "Hui Li",
+      "Qingkun Su",
+      "Hanlin Shang",
+      "Liwei Zhang",
+      "Ce Liu",
+      "Jingdong Wang",
+      "Luc Van Gool",
+      "Yao Yao",
+      "Siyu Zhu"
+    ],
+    "title": "Hallo: Hierarchical Audio-Driven Visual Synthesis for Portrait Image Animation",
+    "venue": "arXiv:2406.08801 [FOUNDATION - pre-window]",
+    "published": "2024-06-13",
+    "updated": "2024-06-16",
+    "url": "https://arxiv.org/abs/2406.08801",
+    "finding": "Hallo aligns audio separately to lip, expression and pose via hierarchical cross-attention in an end-to-end diffusion model, giving adaptive control over expression and pose diversity.",
+    "verified_via": "browser.search arXiv abs page (v1 13 Jun 2024, v2 16 Jun 2024)"
+  },
+  "hallo2": {
+    "authors": [
+      "Jiahao Cui",
+      "Hui Li",
+      "Yao Yao",
+      "Hao Zhu",
+      "Hanlin Shang",
+      "Kaihui Cheng",
+      "Hang Zhou",
+      "Siyu Zhu",
+      "Jingdong Wang"
+    ],
+    "title": "Hallo2: Long-Duration and High-Resolution Audio-Driven Portrait Image Animation",
+    "venue": "arXiv:2410.07718 [FOUNDATION - Dec 2024 expansion]",
+    "published": "2024-10-10",
+    "updated": "2024-10-14",
+    "url": "https://arxiv.org/abs/2410.07718",
+    "finding": "Hallo2 extends Hallo to hour-long and 4K portrait video using patch-drop augmentation for drift control and adds text labels for expressions as an extra control channel.",
+    "verified_via": "browser.search arXiv abs page (v1 10 Oct 2024, v2 14 Oct 2024)"
+  },
+  "hallo3": {
+    "authors": [
+      "Jiahao Cui",
+      "Hui Li",
+      "Yun Zhan",
+      "Hanlin Shang",
+      "Kaihui Cheng",
+      "Yuqi Ma",
+      "Shan Mu",
+      "Hang Zhou",
+      "Jingdong Wang",
+      "Siyu Zhu"
+    ],
+    "title": "Hallo3: Highly Dynamic and Realistic Portrait Image Animation with Video Diffusion Transformer",
+    "venue": "arXiv:2412.00733; CVPR 2025 [FOUNDATION - Dec 2024 expansion]",
+    "published": "2024-12-01",
+    "updated": "2024-12-01",
+    "url": "https://arxiv.org/abs/2412.00733",
+    "finding": "Hallo3 is the first use of a pretrained video Diffusion Transformer (CogVideoX) for portrait animation, handling non-frontal poses and dynamic backgrounds that U-Net systems could not.",
+    "verified_via": "browser.search CVPR open-access full text and arXiv listing 2412.00733; exact day taken from arXiv ID month Dec 2024 - day not independently confirmed on abs page in this pass, treat day as approximate"
+  },
+  "memo-talking": {
+    "authors": [
+      "Longtao Zheng",
+      "Yifan Zhang",
+      "Hanzhong Guo",
+      "Jiachun Pan",
+      "Zhenxiong Tan",
+      "Jiahao Lu",
+      "Chuanxin Tang",
+      "Bo An",
+      "Shuicheng Yan"
+    ],
+    "title": "MEMO: Memory-Guided Diffusion for Expressive Talking Video Generation",
+    "venue": "arXiv:2412.04448 [FOUNDATION - Dec 2024 expansion]",
+    "published": "2024-12-05",
+    "updated": "2024-12-05",
+    "url": "https://arxiv.org/abs/2412.04448",
+    "finding": "MEMO couples a memory-guided temporal module for long-term identity consistency with an emotion-aware audio module that detects emotion from audio to refine facial expression.",
+    "verified_via": "browser.search arXiv abs page (submitted 5 Dec 2024)"
+  },
+  "when2call": {
+    "authors": [
+      "Hayley Ross",
+      "Ameya Sunil Mahabaleshwarkar",
+      "Yoshi Suhara"
+    ],
+    "title": "When2Call: When (not) to Call Tools",
+    "venue": "arXiv:2504.18851; NAACL 2025",
+    "published": "2025-04-26",
+    "updated": "2025-04-26",
+    "url": "https://arxiv.org/abs/2504.18851",
+    "finding": "When2Call benchmarks the decision to call a tool, ask a follow-up, or admit the provided tools cannot answer, and finds state-of-the-art tool-calling models have large headroom on that decision alone.",
+    "verified_via": "browser.open arXiv abs page 2504.18851 (submitted 26 Apr 2025)"
+  },
+  "rlcr": {
+    "authors": [
+      "Mehul Damani",
+      "Isha Puri",
+      "Stewart Slocum",
+      "Idan Shenfeld",
+      "Leshem Choshen",
+      "Yoon Kim",
+      "Jacob Andreas"
+    ],
+    "title": "Beyond Binary Rewards: Training LMs to Reason About Their Uncertainty",
+    "venue": "arXiv:2507.16806; ICLR 2026",
+    "published": "2025-07-22",
+    "updated": "2026-05-15",
+    "url": "https://arxiv.org/abs/2507.16806",
+    "finding": "RLCR adds a Brier-score calibration reward to binary correctness, proving the combined reward incentivises both accuracy and calibrated verbalised confidence and improving calibration with no accuracy loss in and out of domain.",
+    "verified_via": "browser.search arXiv abs page (v1 22 Jul 2025, v2 15 May 2026) and ICLR 2026 proceedings PDF"
+  },
+  "behavioral-calibration": {
+    "authors": [
+      "Jiayun Wu",
+      "Jiashuo Liu",
+      "Zhiyuan Zeng",
+      "Tianyang Zhan",
+      "Tianle Cai",
+      "Wenhao Huang"
+    ],
+    "title": "Mitigating LLM Hallucination via Behaviorally Calibrated Reinforcement Learning",
+    "venue": "arXiv:2512.19920",
+    "published": "2025-12-22",
+    "updated": "2026-01-28",
+    "url": "https://arxiv.org/abs/2512.19920",
+    "finding": "Training a 4B model to abstain or flag uncertain claims under proper scoring rules lets it match frontier models on calibration error despite much lower factual accuracy, suggesting expressed uncertainty is a transferable meta-skill.",
+    "verified_via": "browser.open arXiv abs page 2512.19920 (v1 22 Dec 2025, v3 28 Jan 2026)"
+  },
+  "eliciting-emotions": {
+    "authors": [
+      "Gino Franco Fazzi",
+      "Julie Skoven Hinge"
+    ],
+    "title": "Don't Get Too Excited - Eliciting Emotions in LLMs",
+    "venue": "CHI EA 2025 (Extended Abstracts), DOI 10.1145/3706599.3720191; arXiv:2503.02457",
+    "published": "2025-04-26",
+    "updated": "2025-03-01",
+    "url": "https://arxiv.org/abs/2503.02457",
+    "finding": "Open-weight LLMs vary widely in how stably they maintain prompted affect over multi-turn dialogue and struggle with extreme or shifting emotional states, so expressed affect cannot be assumed stable by default.",
+    "verified_via": "browser.search arXiv HTML full text 2503.02457 and CHI EA 2025 publication details; published date is conference date 26 Apr 2025, arXiv Mar 2025"
+  },
+  "lfm2": {
+    "authors": [
+      "Liquid AI Team (Alexander Amini et al.)"
+    ],
+    "title": "LFM2 Technical Report",
+    "venue": "arXiv:2511.23404",
+    "published": "2025-11-28",
+    "updated": "2025-11-28",
+    "url": "https://arxiv.org/abs/2511.23404",
+    "finding": "LFM2 is the documented predecessor generation to LFM3: a hardware-in-the-loop searched hybrid of gated short convolutions and grouped-query attention, 350M to 8.3B, designed explicitly for on-device latency and memory limits.",
+    "verified_via": "browser.search arXiv abs page (submitted 28 Nov 2025) and full text"
+  },
+  "lfm3": {
+    "authors": [
+      "Liquid AI"
+    ],
+    "title": "Introducing LFM3: Every Modality for Specialized Intelligence",
+    "venue": "Liquid AI official blog (primary source; no arXiv technical report found in this pass)",
+    "published": "2026-10-27",
+    "updated": "2026-10-27",
+    "url": "https://www.liquid.ai/blog/lfm3",
+    "finding": "LFM3-1.7B uses a tri-hybrid mix of gated short convolutions, sliding-window and global attention pretrained on 22T tokens, fits in about 1 GB at 4-bit, supports 256K context, and anchors a six-model 2B-class family including a decision variant on one shared backbone.",
+    "verified_via": "browser.search Liquid AI official blog page, date 27 Oct 2026 confirmed on archived copy of same post"
+  },
+  "inkling": {
+    "authors": [
+      "Thinking Machines Lab"
+    ],
+    "title": "Inkling: Our Open-Weights Model / Inkling Model Card",
+    "venue": "Thinking Machines Lab official model card and Hugging Face card thinkingmachines/Inkling",
+    "published": "2026-07-15",
+    "updated": "2026-07-15",
+    "url": "https://thinkingmachines.ai/model-card/inkling/",
+    "finding": "Inkling is a 975B total / 41B active MoE, natively multimodal over text, image and audio with 1M context and a controllable thinking-effort dial, released Apache 2.0 explicitly as a base for customisation rather than a leaderboard model.",
+    "verified_via": "browser.search official model card (release date 15 Jul 2026) and HF card thinkingmachines/Inkling"
+  },
+  "inkling-2-mini": {
+    "authors": [
+      "Thinking Machines Lab"
+    ],
+    "title": "Inkling 2 Mini (model release)",
+    "venue": "Thinking Machines Lab release, 20 Nov 2026; weights thinkingmachines/Inkling-2-Mini on Hugging Face (verified indirectly via derivative HF cards citing the official checkpoint revision)",
+    "published": "2026-11-20",
+    "updated": "2026-11-22",
+    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+    "finding": "Inkling 2 Mini shrinks the family to a 26.4B looped/MoE model (about 3.4-5.4B active depending on accounting in secondary sources - discrepancy flagged) whose middle layers repeat three times per token, targeting laptop and single-GPU local deployment with text and image input and up to 1M context.",
+    "verified_via": "browser.search HF derivative cards (drofn, Maxrio, netprojects) referencing official thinkingmachines/Inkling-2-Mini checkpoint and its specs, plus secondary release coverage dated 20 Nov 2026; official Mini card itself was NOT directly opened in this pass - treat active-parameter figure as unverified"
+  },
+  "qwen3": {
+    "authors": [
+      "An Yang et al., Qwen Team"
+    ],
+    "title": "Qwen3 Technical Report",
+    "venue": "arXiv:2505.09388",
+    "published": "2025-05-14",
+    "updated": "2025-05-14",
+    "url": "https://arxiv.org/abs/2505.09388",
+    "finding": "Qwen3 unifies thinking and non-thinking modes with a user-set thinking budget across 0.6B to 235B dense and MoE models pretrained on 36T tokens, giving the routing-relevant precedent of allocating reasoning compute per query inside one model.",
+    "verified_via": "browser.search arXiv abs page (submitted 14 May 2025)"
+  },
+  "qwen35-omni": {
+    "authors": [
+      "Qwen Team"
+    ],
+    "title": "Qwen3.5-Omni Technical Report",
+    "venue": "arXiv:2604.15804",
+    "published": "2026-04-17",
+    "updated": "2026-04-21",
+    "url": "https://arxiv.org/abs/2604.15804",
+    "finding": "Qwen3.5-Omni scales the Qwen line to hundreds of billions of parameters with hybrid-attention MoE Thinker and Talker, 256K context and long audio/video input, representing the large multimodal teacher end of the system spectrum.",
+    "verified_via": "browser.search arXiv abs page (v1 17 Apr 2026, v2 21 Apr 2026)"
+  },
+  "routellm": {
+    "authors": [
+      "Isaac Ong",
+      "Amjad Almahairi",
+      "Vincent Wu",
+      "Wei-Lin Chiang",
+      "Tianhao Wu",
+      "Joseph E. Gonzalez",
+      "M Waleed Kadous",
+      "Ion Stoica"
+    ],
+    "title": "RouteLLM: Learning to Route LLMs with Preference Data",
+    "venue": "arXiv:2406.18665; ICLR 2025 [FOUNDATION - pre-window]",
+    "published": "2024-06-26",
+    "updated": "2025-02-23",
+    "url": "https://arxiv.org/abs/2406.18665",
+    "finding": "Routers trained on human preference data can send easy queries to a weaker model and hard queries to a stronger one, cutting cost by over 2x at about 95% of the strong model's performance.",
+    "verified_via": "browser.search arXiv abs page (v1 26 Jun 2024, v4 23 Feb 2025) and ICLR 2025 proceedings"
+  },
+  "frugalgpt": {
+    "authors": [
+      "Lingjiao Chen",
+      "Matei Zaharia",
+      "James Zou"
+    ],
+    "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+    "venue": "arXiv:2305.05176 [FOUNDATION - pre-window, included only as cascade origin]",
+    "published": "2023-05-09",
+    "updated": "2023-05-09",
+    "url": "https://arxiv.org/abs/2305.05176",
+    "finding": "FrugalGPT introduced the learned LLM cascade: score a cheap model's answer for reliability and escalate only when the score fails a threshold, matching the best single model at up to 98% lower cost in its experiments.",
+    "verified_via": "browser.search arXiv abs page (submitted 9 May 2023)"
+  },
+  "mixture-of-depths": {
+    "authors": [
+      "David Raposo",
+      "Sam Ritter",
+      "Blake Richards",
+      "Timothy Lillicrap",
+      "Peter Conway Humphreys",
+      "Adam Santoro"
+    ],
+    "title": "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models",
+    "venue": "arXiv:2404.02258 [FOUNDATION - pre-window]",
+    "published": "2024-04-02",
+    "updated": "2024-04-02",
+    "url": "https://arxiv.org/abs/2404.02258",
+    "finding": "Mixture-of-Depths routes only a top-k subset of tokens through each layer under a fixed compute budget, showing per-token, per-layer routing can match baseline quality with a fraction of the FLOPs.",
+    "verified_via": "browser.search arXiv abs page (submitted 2 Apr 2024)"
+  },
+  "reservoir-llm": {
+    "authors": [
+      "Seyed Kourosh Mahjour",
+      "Seyed Saman Mahjour"
+    ],
+    "title": "Intelligent Reservoir Decision Support: An Integrated Framework Combining Large Language Models, Advanced Prompt Engineering, and Multimodal Data Fusion for Real-Time Petroleum Operations",
+    "venue": "arXiv:2509.11376",
+    "published": "2025-09-14",
+    "updated": "2025-09-14",
+    "url": "https://arxiv.org/abs/2509.11376",
+    "finding": "A cloud LLM ensemble with domain RAG over petroleum documents and multimodal fusion is reported across 15 reservoirs; its headline accuracy and safety figures are author-reported without independent replication, so it is cited as evidence of direction, not of validated field performance.",
+    "verified_via": "browser.search arXiv abs page (submitted 14 Sep 2025) and PDF highlights"
+  },
+  "oilgas-km-spe": {
+    "authors": [
+      "SPE Annual Caspian Technical Conference authors (names not shown on abstract page opened)"
+    ],
+    "title": "AI Driven Knowledge Management in Oil and Gas: A Large Language Model Approach to Operational Excellence",
+    "venue": "SPE Annual Caspian Technical Conference 2025, OnePetro D021S010R004",
+    "published": "2025-11-01",
+    "updated": "2025-11-01",
+    "url": "https://onepetro.org/SPECTCE/proceedings-abstract/25CTC/25CTC/D021S010R004/794036",
+    "finding": "A fine-tuned LLM assistant for oil and gas knowledge retrieval is reported to cut query resolution time and, notably, to flag uncertain answers for human review via a confidence score - the closest published analogue to fail-closed field assistance found in this pass.",
+    "verified_via": "browser.search OnePetro abstract page (2025 conference); exact day and author names not shown on the abstract page - date is conference-year level, treat day as placeholder"
+  },
+  "hse-kg-qa": {
+    "authors": [
+      "Yiyue Chen"
+    ],
+    "title": "Knowledge Graph Construction of Large Language Model Retrieval Augmented Generation for Oil and Gas HSE Professional Q&A System",
+    "venue": "ESREL-SRA-E 2025 Proceedings, DOI 10.3850/978-981-94-3281-3_ESREL-SRA-E2025-P9506-cd",
+    "published": "2025-06-01",
+    "updated": "2025-06-01",
+    "url": "https://rpsonline.com.sg/proceedings/esrel-sra-e2025/pdf/ESREL-SRA-E2025-P9506.pdf",
+    "finding": "Building an HSE ontology and knowledge graph from policy files improves LLM answers on standard-specification, file-matching and reasoning questions in HSE inspections, linking the knowledge-graph and safety-QA strands of this paper.",
+    "verified_via": "browser.search ESREL 2025 proceedings PDF full text; month-level date (2025 conference), day is placeholder"
+  }
+}
