@@ -4,6 +4,9 @@
 **Authors:** Craig Ross (CEO), Tommy Xaypanya (CTO and Co-Founder, corresponding author; ORCID 0009-0000-4425-9565), Sadie Weaving (Chief Agentic Officer, author with role — see Appendix B of the paper)
 **Publisher:** THOX.ai LLC · **Date:** 2026-11-29 · **License:** CC BY 4.0 · **Status:** Preprint, not peer reviewed
 
+**DOI:** [10.5281/zenodo.24657561](https://doi.org/10.5281/zenodo.24657561) (concept DOI, all versions: [10.5281/zenodo.24657560](https://doi.org/10.5281/zenodo.24657560))
+**Zenodo record:** https://zenodo.org/records/24657561 · **Paper page:** https://thox.ai/research/papers/correlate-and-express
+
 ## Contents
 - `dist/` — the paper (PDF, 26 pages; single-file HTML, identical content) and the interactive Alive Loop demo (single file, no external requests).
 - `companion/` — the independent validation report (PDF, 15 pp) and the executable virtual lab (offline HTML explorer), by Imogen Hart (THOX ChatGPT node), shipped unmodified as delivered; canonical repo copy: ttracx/thoxultra `research/correlate-express-validation/` (PR #2, merge a8bff07c).
